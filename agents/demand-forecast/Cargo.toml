@@ -1,0 +1,23 @@
+[package]
+name = "demand-forecast-agent"
+description = "Predicts demand per item and raises the alarm when it moves."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "demand-forecast"
+path = "src/main.rs"
+
+[dependencies]
+agent-runtime = { workspace = true }
+agent-tools = { workspace = true }
+fleet-domain = { workspace = true }
+fleet-bus = { workspace = true }
+futures = { workspace = true }
+tokio = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,14 @@
+id = "stock-check"
+title = "Stock check"
+description = "Read an item's stock level and decide whether it needs replenishing."
+instructions = """
+Read the item's stock level from the warehouse service. Compare it with \
+the reorder point. If cover is short, say how many units are needed and \
+ask procurement to replenish; never place an order yourself.
+"""
+tools = ["service_call"]
+tags = ["inventory"]
+
+[limits]
+max_turns = 6
+max_tool_calls = 8

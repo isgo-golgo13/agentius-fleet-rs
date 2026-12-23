@@ -1,0 +1,14 @@
+id = "forecast-demand"
+title = "Forecast demand"
+description = "Estimate near-term demand for an item from its sales history."
+instructions = """
+Read the item's sales history from the sales-history service. Estimate \
+demand for the next period and say how confident you are. If demand is \
+well above the last forecast, say that stock cover should be checked.
+"""
+tools = ["service_call"]
+tags = ["demand-forecast"]
+
+[limits]
+max_turns = 6
+max_tool_calls = 8

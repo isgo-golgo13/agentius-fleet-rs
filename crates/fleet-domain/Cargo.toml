@@ -1,0 +1,18 @@
+[package]
+name = "fleet-domain"
+description = "Supply-chain domain types, fleet events, tasks and wire types. No I/O; builds for wasm."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

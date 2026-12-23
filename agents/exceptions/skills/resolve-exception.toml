@@ -1,0 +1,15 @@
+id = "resolve-exception"
+title = "Resolve exception"
+description = "Triage a supply-chain exception and decide which capabilities it needs."
+instructions = """
+Read the exception and decide what it threatens: a delivery date, stock \
+cover, or a border crossing. Bring in the capabilities that can address \
+each threat. Read the clock when the answer depends on how long the \
+problem has lasted.
+"""
+tools = ["clock_now"]
+tags = ["exceptions"]
+
+[limits]
+max_turns = 6
+max_tool_calls = 8

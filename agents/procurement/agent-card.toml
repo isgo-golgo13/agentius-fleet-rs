@@ -1,0 +1,14 @@
+# The agent's card. Validated at boot and published by the fleet server at
+# /agents/procurement/.well-known/agent-card.json, with the loaded skills.
+
+name = "Procurement"
+description = "Raises purchase orders. Every order waits for human approval."
+version = "0.1.0"
+
+[provider]
+organization = "Your Organization"
+url = "https://example.com"
+
+[[interfaces]]
+url = "http://localhost:8080/agents/procurement/a2a"
+binding = "JSONRPC"

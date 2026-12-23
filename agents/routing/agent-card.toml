@@ -1,0 +1,14 @@
+# The agent's card. Validated at boot and published by the fleet server at
+# /agents/routing/.well-known/agent-card.json, with the loaded skills.
+
+name = "Routing"
+description = "Chooses routes and re-routes shipments in trouble."
+version = "0.1.0"
+
+[provider]
+organization = "Your Organization"
+url = "https://example.com"
+
+[[interfaces]]
+url = "http://localhost:8080/agents/routing/a2a"
+binding = "JSONRPC"

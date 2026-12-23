@@ -1,0 +1,23 @@
+[package]
+name = "customs-agent"
+description = "Clears goods through borders and resolves customs holds."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "customs"
+path = "src/main.rs"
+
+[dependencies]
+agent-runtime = { workspace = true }
+agent-tools = { workspace = true }
+fleet-domain = { workspace = true }
+fleet-bus = { workspace = true }
+futures = { workspace = true }
+tokio = { workspace = true }
+
+[lints]
+workspace = true

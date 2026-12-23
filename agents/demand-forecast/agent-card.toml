@@ -1,0 +1,14 @@
+# The agent's card. Validated at boot and published by the fleet server at
+# /agents/demand-forecast/.well-known/agent-card.json, with the loaded skills.
+
+name = "Demand forecast"
+description = "Predicts demand per item and raises the alarm when it moves."
+version = "0.1.0"
+
+[provider]
+organization = "Your Organization"
+url = "https://example.com"
+
+[[interfaces]]
+url = "http://localhost:8080/agents/demand-forecast/a2a"
+binding = "JSONRPC"

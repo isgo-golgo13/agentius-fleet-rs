@@ -1,0 +1,17 @@
+[package]
+name = "fleet-registry"
+description = "Which agent has which capability: cards, capabilities, health."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+agent-core = { workspace = true }
+fleet-domain = { workspace = true }
+fleet-bus = { workspace = true }
+thiserror = { workspace = true }
+
+[lints]
+workspace = true

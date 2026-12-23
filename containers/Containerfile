@@ -1,0 +1,29 @@
+# Build context is the repository root:
+#   podman build -f containers/Containerfile -t agentius-fleet .
+#
+# The image carries the all-in-one `fleet` binary: every agent in one
+# process. Each agent's card and skills are compiled into the binary, so the
+# image needs no agent files at run time.
+
+FROM docker.io/library/rust:1-bookworm AS build
+RUN rustup target add wasm32-unknown-unknown \
+    && cargo install trunk --locked
+WORKDIR /src
+COPY . .
+RUN cargo build --release -p fleet-server \
+    && cd crates/fleet-frontend \
+    && trunk build --release
+
+FROM docker.io/library/debian:bookworm-slim
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --system --uid 10001 --no-create-home agentius
+WORKDIR /app
+COPY --from=build /src/target/release/fleet /app/fleet
+COPY --from=build /src/crates/fleet-frontend/dist /app/dist
+ENV BIND=0.0.0.0:8080 \
+    FRONTEND_DIST=/app/dist
+USER 10001
+EXPOSE 8080
+ENTRYPOINT ["/app/fleet"]

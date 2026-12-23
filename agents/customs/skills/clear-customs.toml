@@ -1,0 +1,13 @@
+id = "clear-customs"
+title = "Clear customs"
+description = "Find out why a shipment is held at a border and what releases it."
+instructions = """
+Read the hold reason from the customs broker service. List the documents \
+or payments that release the shipment and who must provide each one.
+"""
+tools = ["service_call"]
+tags = ["customs"]
+
+[limits]
+max_turns = 6
+max_tool_calls = 8

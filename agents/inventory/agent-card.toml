@@ -1,0 +1,14 @@
+# The agent's card. Validated at boot and published by the fleet server at
+# /agents/inventory/.well-known/agent-card.json, with the loaded skills.
+
+name = "Inventory"
+description = "Knows stock levels and protects stock cover."
+version = "0.1.0"
+
+[provider]
+organization = "Your Organization"
+url = "https://example.com"
+
+[[interfaces]]
+url = "http://localhost:8080/agents/inventory/a2a"
+binding = "JSONRPC"

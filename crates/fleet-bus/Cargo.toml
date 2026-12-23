@@ -1,0 +1,26 @@
+[package]
+name = "fleet-bus"
+description = "How agents are reached: the agent contract, the agent core, and the in-process bus."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+agent-core = { workspace = true }
+agent-skills = { workspace = true }
+agent-a2a = { workspace = true }
+agent-runtime = { workspace = true }
+agent-tools = { workspace = true }
+fleet-domain = { workspace = true }
+futures = { workspace = true }
+tokio = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+dotenvy = { workspace = true }
+rig-memory = { workspace = true }
+
+[lints]
+workspace = true

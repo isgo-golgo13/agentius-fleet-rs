@@ -1,0 +1,14 @@
+# The agent's card. Validated at boot and published by the fleet server at
+# /agents/customs/.well-known/agent-card.json, with the loaded skills.
+
+name = "Customs"
+description = "Clears goods through borders and resolves customs holds."
+version = "0.1.0"
+
+[provider]
+organization = "Your Organization"
+url = "https://example.com"
+
+[[interfaces]]
+url = "http://localhost:8080/agents/customs/a2a"
+binding = "JSONRPC"

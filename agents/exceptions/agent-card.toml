@@ -1,0 +1,14 @@
+# The agent's card. Validated at boot and published by the fleet server at
+# /agents/exceptions/.well-known/agent-card.json, with the loaded skills.
+
+name = "Exceptions"
+description = "Takes anything that went wrong and brings in the agents that can fix it."
+version = "0.1.0"
+
+[provider]
+organization = "Your Organization"
+url = "https://example.com"
+
+[[interfaces]]
+url = "http://localhost:8080/agents/exceptions/a2a"
+binding = "JSONRPC"

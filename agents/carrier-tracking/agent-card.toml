@@ -1,0 +1,14 @@
+# The agent's card. Validated at boot and published by the fleet server at
+# /agents/carrier-tracking/.well-known/agent-card.json, with the loaded skills.
+
+name = "Carrier tracking"
+description = "Follows shipments with carriers and reports where they are."
+version = "0.1.0"
+
+[provider]
+organization = "Your Organization"
+url = "https://example.com"
+
+[[interfaces]]
+url = "http://localhost:8080/agents/carrier-tracking/a2a"
+binding = "JSONRPC"

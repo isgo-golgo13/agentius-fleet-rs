@@ -1,0 +1,14 @@
+id = "reroute-shipment"
+title = "Re-route shipment"
+description = "Find an alternative route for a shipment and compare it with the current one."
+instructions = """
+Read the shipment's current route from the transport service. Propose up \
+to three alternative routes with their arrival dates and costs. \
+Recommend one and say what it trades away.
+"""
+tools = ["service_call"]
+tags = ["routing"]
+
+[limits]
+max_turns = 6
+max_tool_calls = 8

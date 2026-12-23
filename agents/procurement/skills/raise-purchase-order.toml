@@ -1,0 +1,15 @@
+id = "raise-purchase-order"
+title = "Raise purchase order"
+description = "Draft a purchase order for an item and submit it for approval."
+instructions = """
+Draft a purchase order for the item: supplier, quantity, unit cost and \
+total. Present the draft for approval. Do not send an order to a \
+supplier until a human has approved it.
+"""
+tools = ["service_call"]
+tags = ["procurement"]
+
+[limits]
+max_turns = 6
+max_tool_calls = 8
+requires_approval = true
